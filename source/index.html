@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Конструктор шаблона документа — прототип</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <main class="workspace">
+      <div class="topline">
+        <div>
+          <div class="eyebrow">Шаблоны документов</div>
+          <h1 class="title" id="pageTitle">Новый шаблон</h1>
+          <div class="status" id="saveStatus"><span class="status__dot"></span><span class="status__text">Сохранено</span></div>
+        </div>
+        <div class="topline__actions">
+          <div class="seg" role="tablist" aria-label="Режим">
+            <button class="seg__btn is-active" data-mode="edit" type="button">Редактор</button>
+            <button class="seg__btn" data-mode="preview" type="button">Предпросмотр</button>
+          </div>
+          <button class="btn btn--ghost" id="resetBtn" type="button">Сбросить к примеру</button>
+          <button class="btn btn--ghost" id="clearBtn" type="button">Очистить лист</button>
+          <button class="btn btn--primary" id="saveBtn" type="button" title="Ctrl+S">Сохранить шаблон</button>
+        </div>
+      </div>
+
+      <section class="meta card">
+        <label class="field-group">
+          <span class="field-label">Наименование <i>*</i></span>
+          <input class="input" id="tplName" type="text" placeholder="Например, Договор оказания услуг" />
+        </label>
+        <label class="field-group">
+          <span class="field-label">Тип документа <i>*</i></span>
+          <select class="input" id="tplType"></select>
+        </label>
+      </section>
+
+      <div class="toolbar-sticky">
+        <div class="toolbar card" id="toolbar">
+          <div class="tb-group">
+            <button class="tb" data-history="undo" title="Отменить (Ctrl+Z)" data-icon="undo" disabled></button>
+            <button class="tb" data-history="redo" title="Повторить (Ctrl+Shift+Z)" data-icon="redo" disabled></button>
+          </div>
+          <div class="tb-group">
+            <button class="tb" data-cmd="bold" title="Полужирный (Ctrl+B)" data-icon="bold"></button>
+            <button class="tb" data-cmd="underline" title="Подчёркнутый (Ctrl+U)" data-icon="underline"></button>
+            <button class="tb" data-cmd="italic" title="Курсив (Ctrl+I)" data-icon="italic"></button>
+          </div>
+          <div class="tb-group">
+            <button class="tb" data-cmd="justifyLeft" title="По левому краю" data-icon="alignLeft"></button>
+            <button class="tb" data-cmd="justifyCenter" title="По центру" data-icon="alignCenter"></button>
+            <button class="tb" data-cmd="justifyRight" title="По правому краю" data-icon="alignRight"></button>
+            <button class="tb" data-cmd="justifyFull" title="По ширине" data-icon="justify"></button>
+            <button class="tb tb--text" data-action="tab" title="Отступ (Tab)">Tab</button>
+          </div>
+          <div class="tb-group">
+            <button class="tb" data-cmd="insertUnorderedList" title="Маркированный список" data-icon="list"></button>
+            <button class="tb" data-cmd="insertOrderedList" title="Нумерованный список" data-icon="listOrdered"></button>
+            <button class="tb" data-cmd="indent" title="Подпункт" data-icon="indent"></button>
+            <button class="tb" data-cmd="outdent" title="Поднять уровень" data-icon="outdent"></button>
+          </div>
+          <div class="tb-group">
+            <button class="tb" data-action="columns" title="Две колонки" data-icon="columns"></button>
+            <button class="tb" data-action="table" title="Вставить таблицу" data-icon="table"></button>
+            <select class="tb-select" id="fontSize" title="Размер шрифта">
+              <option value="">Размер</option>
+              <option>10px</option><option>12px</option><option>14px</option><option>16px</option>
+              <option>18px</option><option>20px</option><option>24px</option>
+            </select>
+            <button class="tb" data-action="orientation" title="Ориентация листа" data-icon="portrait" id="orientationBtn"></button>
+            <button class="tb" data-action="pagebreak" title="Разрыв страницы" data-icon="pageBreak"></button>
+          </div>
+          <div class="tb-spacer"></div>
+          <div class="tb-group tb-group--insert">
+            <button class="insert insert--var" data-action="variable" title="Вставить переменную"><span class="dot"></span>Переменная</button>
+            <button class="insert insert--ref" data-action="reference" title="Вставить справочник"><span class="dot"></span>Справочник</button>
+            <button class="insert insert--field" data-action="field" title="Вставить поле для ввода"><span class="dot"></span>Поле для ввода</button>
+          </div>
+        </div>
+
+        <div class="toolbar toolbar--table card" id="tableToolbar" hidden>
+          <span class="tt-label">Таблица</span>
+          <button class="tt" data-table="rowAbove">↑ Строка</button>
+          <button class="tt" data-table="rowBelow">↓ Строка</button>
+          <button class="tt" data-table="colLeft">← Столбец</button>
+          <button class="tt" data-table="colRight">→ Столбец</button>
+          <button class="tt" data-table="rowDelete">− Строка</button>
+          <button class="tt" data-table="colDelete">− Столбец</button>
+          <button class="tt" data-table="header" data-toggle>Заголовок</button>
+          <button class="tt" data-table="merge" title="Объединить с ячейкой справа">Объединить ячейки</button>
+          <span class="tt-sep"></span>
+          <button class="tt" data-table="alignLeft" data-toggle>Слева</button>
+          <button class="tt" data-table="alignRight" data-toggle>Справа</button>
+          <button class="tt" data-table="justify" data-toggle>По ширине</button>
+          <button class="tt tt--danger" data-table="delete" title="Удалить таблицу">Удалить таблицу</button>
+        </div>
+      </div>
+
+      <div class="canvas">
+        <div class="sheet" id="sheet">
+          <div class="editor" id="editor" contenteditable="true" spellcheck="false"></div>
+          <div class="preview" id="preview" hidden></div>
+        </div>
+        <button class="field-remove" id="fieldRemove" type="button" title="Удалить поле" hidden>×</button>
+      </div>
+    </main>
+
+    <aside class="panel" id="panel">
+      <div class="panel__head">
+        <h2 class="panel__title" id="panelTitle">Структура шаблона</h2>
+        <button class="icon-btn" id="panelClose" type="button" title="Закрыть" hidden>×</button>
+      </div>
+      <div class="panel__body" id="panelBody"></div>
+      <div class="panel__foot" id="panelFoot" hidden>
+        <button class="link-danger" id="panelRemove" type="button">Удалить</button>
+        <button class="btn btn--primary" id="panelSave" type="button">Сохранить</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="quick" id="quick" hidden>
+    <input class="quick__search" id="quickSearch" type="text" placeholder="Найти или создать поле…" autocomplete="off" />
+    <div class="quick__list" id="quickList"></div>
+    <div class="quick__foot">↑↓ выбрать · Enter вставить · Esc закрыть</div>
+  </div>
+
+  <div class="toast-stack" id="toasts"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/editor.js"></script>
+</body>
+</html>
